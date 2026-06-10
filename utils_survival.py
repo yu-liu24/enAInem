@@ -69,12 +69,12 @@ def load_dsi(df, drop_columns=None):
     return x, y
 
 def load_ds1():
-    df = pd.read_parquet(r".\data\ds1.parquet", engine="pyarrow", use_nullable_dtypes=False)
+    df = pd.read_parquet(r".\data\ds1.parquet", engine="pyarrow")
     return load_dsi(df, drop_columns=["RowNumber", "Surname"])
 
 
 def load_ds2():
-    df = pd.read_parquet(r".\data\ds2.parquet", engine="pyarrow", use_nullable_dtypes=False)
+    df = pd.read_parquet(r".\data\ds2.parquet", engine="pyarrow")
     df['TotalCharges'] = df['TotalCharges'].replace(' ', np.nan)
     df['TotalCharges'] = pd.to_numeric(df['TotalCharges'])
     df.drop('TotalCharges', axis=1, inplace=True)
@@ -82,7 +82,7 @@ def load_ds2():
 
 
 def load_ds3():
-    df = pd.read_parquet(r".\data\ds3.parquet", engine="pyarrow", use_nullable_dtypes=False)
+    df = pd.read_parquet(r".\data\ds3.parquet", engine="pyarrow")
     return load_dsi(df)
 
 
